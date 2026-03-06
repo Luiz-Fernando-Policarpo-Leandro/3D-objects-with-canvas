@@ -14,6 +14,14 @@ const PONTO_FUGA = {
 
 const PROJECAO_INTENSIDADE = 0.002
 
+/* posição da luz no espaço */
+
+const LUZ_POS = {
+  x: canvas.width * 0.2,
+  y: 120,
+  z: -200
+}
+
 /* ==============================
    UTIL
 ============================== */
@@ -48,7 +56,6 @@ function alterarLuminosidade(hex,percentual){
   b = clamp(b + Math.round(255 * percentual))
 
   return `#${toHex(r)}${toHex(g)}${toHex(b)}`
-
 }
 
 function clamp(v){
@@ -71,6 +78,22 @@ function centro(pontos){
     x: soma.x / pontos.length,
     y: soma.y / pontos.length
   }
+
+}
+
+/* distância da luz */
+
+function intensidadeLuz(x,y,z){
+
+  const dx = x - LUZ_POS.x
+  const dy = y - LUZ_POS.y
+  const dz = z - LUZ_POS.z
+
+  const dist = Math.sqrt(dx*dx + dy*dy + dz*dz)
+
+  const fator = 1 / (1 + dist * 0.002)
+
+  return fator
 
 }
 
@@ -143,13 +166,24 @@ function cubo(x,y,w,h,d,corBase){
   const frente = verticesFrente(x,y,w,h)
   const topo = verticesTopo(frente,profundidade)
 
+  const luzLocal = intensidadeLuz(x,y,profundidade)
+
+const LUZ = {
+  frente: -0.4,
+  topo: 0.2,
+  ladoEsq: -0.2,
+  ladoDir: -0.2,
+  base: -0.6,
+  tras: 0.35
+}
+
   const cores = {
-    frente: alterarLuminosidade(corBase,0.2),
-    topo: corBase,
-    ladoEsq: alterarLuminosidade(corBase,-0.2),
-    ladoDir: alterarLuminosidade(corBase,-0.4),
-    base: alterarLuminosidade(corBase,-0.6),
-    tras: alterarLuminosidade(corBase,-0.1)
+    frente: alterarLuminosidade(corBase,LUZ.frente * luzLocal),
+    topo: alterarLuminosidade(corBase,LUZ.topo * luzLocal),
+    ladoEsq: alterarLuminosidade(corBase,LUZ.ladoEsq * luzLocal),
+    ladoDir: alterarLuminosidade(corBase,LUZ.ladoDir * luzLocal),
+    base: alterarLuminosidade(corBase,LUZ.base * luzLocal),
+    tras: alterarLuminosidade(corBase,LUZ.tras * luzLocal)
   }
 
   desenharFace([frente[2],frente[3],topo[3],topo[2]],cores.base)
@@ -178,7 +212,7 @@ function esfera(x,y,cor){
   ctx.beginPath()
   ctx.arc(x,y,10,0,Math.PI*2)
 
-  const grad = ctx.createRadialGradient(x-3,y-3,1,x,y,10)
+  const grad = ctx.createRadialGradient(x-6,y-6,1,x,y,10)
 
   grad.addColorStop(0,alterarLuminosidade(cor,0.5))
   grad.addColorStop(0.4,cor)
@@ -258,4 +292,3 @@ objetos.forEach(o=>{
     cubo(o.x,o.y,o.w,o.h,o.d,o.cor)
   }
 })
-
