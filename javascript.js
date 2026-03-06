@@ -285,7 +285,7 @@ criarFila(PONTO_FUGA.x,0,BASE_Y-200,[
 
 objetos.sort((a,b)=>a.y-b.y)
 
-esfera(PONTO_FUGA.x,BASE_Y-240,"#FF0000")
+esfera(PONTO_FUGA.x,BASE_Y-234,"#FF0000")
 
 objetos.forEach(o=>{
   if(o.tipo==="cubo"){

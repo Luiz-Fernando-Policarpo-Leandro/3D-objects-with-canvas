@@ -32,13 +32,13 @@ Criar uma representação visual baseada em uma imagem fornecida pelo professor 
 
 ## Estrutura do projeto
 
-
+```
 projeto/
 │
 ├── index.html
 ├── style.css
 └── javascript.js
-
+```
 
 ### index.html
 Define a estrutura da página e o elemento `<canvas>` utilizado para o desenho.
@@ -91,14 +91,14 @@ Isso aplica o conceito de **Painter's Algorithm**, onde objetos mais distantes s
 
 1. Clone ou baixe o projeto
 
-
+```bash
 git clone https://github.com/Luiz-Fernando-Policarpo-Leandro/3D-objects-with-canvas
-
+```
 
 2. Abra o arquivo
 
 
-index.html
+`index.html`
 
 
 em um navegador moderno.
